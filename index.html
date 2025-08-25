@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bot de Análise - Roleta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+  <div class="max-w-3xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-2xl font-bold">Bot de Análise – Roleta 🎰</h1>
+      <p class="text-sm text-gray-400">Insira um número por vez. O sistema analisa sempre os últimos 5 ou 6 sorteios.</p>
+    </header>
+
+    <!-- Controles -->
+    <section class="bg-gray-900 rounded-2xl p-4 shadow-lg space-y-4">
+      <div class="grid sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
+          <label for="numero" class="block text-sm mb-1">Número sorteado (0–36)</label>
+          <input id="numero" type="number" min="0" max="36" placeholder="Ex.: 17"
+                 class="w-full rounded-xl px-3 py-2 text-gray-900" />
+        </div>
+        <div>
+          <label for="janela" class="block text-sm mb-1">Janela de análise</label>
+          <select id="janela" class="w-full rounded-xl px-3 py-2 text-gray-900">
+            <option value="5">Últimos 5</option>
+            <option value="6" selected>Últimos 6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button id="btnAdd" class="bg-green-500 hover:bg-green-600 rounded-xl px-4 py-2 font-medium">Adicionar</button>
+        <button id="btnUndo" class="bg-yellow-500 hover:bg-yellow-600 rounded-xl px-4 py-2 font-medium">Desfazer último</button>
+        <button id="btnClear" class="bg-red-600 hover:bg-red-700 rounded-xl px-4 py-2 font-medium">Limpar histórico</button>
+        <button id="btnTabela" class="bg-blue-600 hover:bg-blue-700 rounded-xl px-4 py-2 font-medium">Tabela de puxadas</button>
+      </div>
+    </section>
+
+    <!-- Histórico -->
+    <section class="mt-6">
+      <h2 class="text-lg font-semibold mb-2">Histórico</h2>
+      <div id="historico" class="flex flex-row-reverse flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Resultado -->
+    <section class="mt-6">
+      <h2 class="text-lg font-semibold mb-2">Tendências</h2>
+      <div id="resultado" class="space-y-2"></div>
+    </section>
+
+    <!-- Info -->
+    <section class="mt-8 text-xs text-gray-400">
+      <p>Regra aplicada: para cada um dos últimos N números (N=5 ou 6), buscamos seus puxados na tabela. Qualquer candidato cujo próprio número ou seus 3 vizinhos de cada lado (na roda europeia) tenham saído nos últimos N é descartado. O restante é contado (repetições = força da tendência).</p>
+      <p class="mt-2">Observação: esta ferramenta não garante ganhos. Use com responsabilidade.</p>
+    </section>
+  </div>
+
+  <!-- Modal da tabela -->
+  <div id="modalTabela" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center">
+    <div class="bg-gray-900 rounded-xl p-6 max-w-lg w-full">
+      <h3 class="text-xl font-bold mb-4">Tabela de Puxadas</h3>
+      <pre id="tabelaConteudo" class="text-sm bg-gray-800 rounded p-3 overflow-x-auto"></pre>
+      <button id="btnCloseTabela" class="mt-4 bg-red-600 hover:bg-red-700 rounded-xl px-4 py-2 font-medium">Fechar</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
